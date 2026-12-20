@@ -214,6 +214,8 @@ test('Update an existing blog post returns 200', async () => {
     .expect('Content-Type', /application\/json/)
 
   assert.strictEqual(resp.body.likes, updatedBlog.likes)
+  assert.strictEqual(resp.body.user.name, 'Test Case User')
+  assert.strictEqual(resp.body.user.username, userCreds.username)
 })
 
 after(async () => {

@@ -50,8 +50,9 @@ blogsRouter.put('/:id', async (request, response) => {
   }
 
   blogToUpdate.likes = likes
-  const result = await blogToUpdate.save()
-  response.json(result)
+  await blogToUpdate.save()
+  await blogToUpdate.populate('user', { username: 1, name: 1 })
+  response.json(blogToUpdate)
 })
 
 module.exports = blogsRouter
