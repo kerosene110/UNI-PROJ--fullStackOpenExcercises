@@ -1,58 +1,47 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-
-const LikeLine = ({ blog, handleLike }) => {
+const LikeLine = ({ blog, handleLike, user }) => {
   return (
     <p className='likes'>
       likes {blog.likes}
-      <button onClick={() => handleLike(blog)}>like</button>
+      {user && <button onClick={() => handleLike(blog)}>like</button>}
     </p>
   )
 }
 
-const DeleteButton = ({ blog, handleDelete }) => {
-  const loggedUser = JSON.parse(window.localStorage.getItem('loggedUser') || null)
-
-  if (blog.user === null ||
-    loggedUser === null ||
-    blog.user.username !== loggedUser.username) {
+const DeleteButton = ({ blog, handleDelete, user }) => {
+  if (!user || !blog.user || user.username !== blog.user.username) {
     return null
   }
 
   return (<button onClick={() => handleDelete(blog)}>remove</button>)
 }
 
-const Blog = ({ blog, user, handleLike, handleDelete }) => {
-  const [visible, setVisible] = useState(false)
+const Blog = ({ blog, user, handleLike, handleDelete, visible }) => {
 
-  const blogStyle = {
-    paddingTop: 10,
-    paddingLeft: 2,
-    border: 'solid',
-    borderWidth: 1,
-    marginBottom: 5,
-    display: ''
+  if (!blog) {
+    return null
   }
+
+  // const blogStyle = {
+  //   paddingTop: 10,
+  //   paddingLeft: 2,
+  //   border: 'solid',
+  //   borderWidth: 1,
+  //   marginBottom: 5,
+  //   display: ''
+  // }
 
   // Add css classes to help with testing
   return (
-    <div style={blogStyle} className='blog'>
+    <div className='blog'>
       <div>
-        {blog.title} {'by ' + blog.author + ' '}
-        <button onClick={() => setVisible(!visible)}>
-          {visible ? 'hide' : 'view'}
-        </button>
+        <h3>{blog.title + ' by ' + blog.author + ' '}</h3>
       </div>
       {visible && (
         <div>
-          <p>{blog.url}</p>
-          <LikeLine blog={blog} handleLike={handleLike}></LikeLine>
+          <a href={blog.url}>{blog.url}</a>
+          <LikeLine blog={blog} handleLike={handleLike} user={user}></LikeLine>
           <p>{blog.user === null ? 'null' : blog.user.name}</p>
-          {(blog.user === null ||
-            user === null ||
-            blog.user.username !== user.username ) ? null : (
-              <DeleteButton blog={blog} handleDelete={handleDelete}></DeleteButton>
-            )}
+          <DeleteButton blog={blog} handleDelete={handleDelete} user={user}></DeleteButton>
         </div>
       )}
     </div>

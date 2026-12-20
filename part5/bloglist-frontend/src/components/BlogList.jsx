@@ -1,67 +1,10 @@
-import { useState, useEffect } from 'react'
-
 import { SuccessNotification, ErrorNotification } from './Notification'
-import Blog from './Blog'
+import { Link } from 'react-router-dom'
 // import Togglable from './Togglable'
 // import BlogForm from './BlogForm'
 
-import blogService from '../services/blogs'
 
-
-const BlogList = ({ user }) => {
-  const [blogs, setBlogs] = useState([])
-  const [errorMessage, setErrorMessage] = useState(null)
-  const [successMessage, setSuccessMessage] = useState(null)
-
-  // const blogFormRef = useRef()
-  useEffect(() => {
-    blogService.getAll().then(initialBlogs =>
-      setBlogs(initialBlogs)
-    )
-  }, [])
-
-  const handleLike = async blog => {
-    try {
-      const updatedBlog = await blogService.update(blog.id, {
-        ...blog,
-        likes: blog.likes + 1
-      })
-      setBlogs(currentBlogs =>
-        currentBlogs.map(currentBlog =>
-          currentBlog.id === updatedBlog.id ? updatedBlog : currentBlog
-        )
-      )
-    } catch (error) {
-      console.error(error)
-      setErrorMessage('Failed to like blog: ' + error)
-      setTimeout(() => {
-        setErrorMessage(null)
-      }, 5000)
-    }
-  }
-
-  const handleDelete = async blog => {
-    const confirmed = window.confirm(`Remove blog ${blog.title} by ${blog.author}?`)
-    if (!confirmed) {
-      return
-    }
-
-    try {
-      const response = await blogService.del(blog.id)
-      if (response.status === 204) {
-        setBlogs(currentBlogs =>
-          currentBlogs.filter(currentBlog => currentBlog.id !== blog.id)
-        )
-      }
-    } catch (error) {
-      console.error(error)
-      setErrorMessage('Failed to delete blog: ' + error)
-      setTimeout(() => {
-        setErrorMessage(null)
-      }, 5000)
-    }
-  }
-
+const BlogList = ({ blogs, successMessage, errorMessage }) => {
   // const createBlog = async blogObject => {
   //   blogFormRef.current.toggleVisibility()
 
@@ -103,13 +46,11 @@ const BlogList = ({ user }) => {
 
       <ul>
         {blogs.sort((a, b) => (b.likes - a.likes)).map(blog => (
-          <Blog
-            key={blog.id}
-            user={user}
-            blog={blog}
-            handleLike={handleLike}
-            handleDelete={handleDelete}
-          />
+          <li key={blog.id}>
+            <Link to={`/blogs/${blog.id}`}>
+              {blog.title + ' by ' + blog.author + ' '}
+            </Link>
+          </li>
         ))}
       </ul>
     </div>
