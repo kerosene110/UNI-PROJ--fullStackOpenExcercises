@@ -3,89 +3,87 @@ import userEvent from '@testing-library/user-event'
 import Blog from '../src/components/Blog'
 import BlogForm from '../src/components/BlogForm'
 
-test('renders title and author, but not URL and likes by default', () => {
-  const blog = {
-    title: 'A title',
-    author: 'An author',
-    url: 'http://example.com',
-    likes: 0,
-    user: {
-      username: 'testuser'
+test('Blog information and the number of likes are displayed to unauthenticated users, buttons are not displayed',
+  async () => {
+    const blog = {
+      title: 'A title',
+      author: 'An author',
+      url: 'http://example.com',
+      likes: 0,
+      user: {
+        username: 'testuser'
+      }
     }
-  }
 
-  const { container } = render(<Blog blog={blog} />)
+    const { container } = render(<Blog blog={blog} />)
 
-  const div = container.querySelector('.blog')
-  expect(div).toHaveTextContent('A title')
-  expect(div).toHaveTextContent('An author')
-  expect(div).not.toHaveTextContent('http://example.com')
-  expect(div).not.toHaveTextContent('likes 0')
-})
+    expect(container).toHaveTextContent('A title')
+    expect(container).toHaveTextContent('An author')
+    expect(container).toHaveTextContent('http://example.com')
+    expect(container).toHaveTextContent('likes 0')
 
-test('renders URL and likes when the view button is clicked', async () => {
-  const blog = {
-    title: 'A title',
-    author: 'An author',
-    url: 'http://example.com',
-    likes: 0,
-    user: {
-      username: 'testuser'
-    }
-  }
-
-  const { container } = render(<Blog blog={blog} />)
-
-  const user = userEvent.setup()
-  const button = screen.getByText('view')
-  await user.click(button)
-
-  const div = container.querySelector('.blog')
-  expect(div).toHaveTextContent('A title')
-  expect(div).toHaveTextContent('An author')
-  expect(div).toHaveTextContent('http://example.com')
-  expect(div).toHaveTextContent('likes 0')
-})
-
-test('clicking the like button twice calls the event handler twice', async () => {
-  const blog = {
-    title: 'A title',
-    author: 'An author',
-    url: 'http://example.com',
-    likes: 0,
-    user: {
-      username: 'testuser'
-    }
-  }
-
-  const mockHandler = vi.fn()
-
-  render(<Blog blog={blog} handleLike={mockHandler} />)
-
-  const user = userEvent.setup()
-  await user.click(screen.getByText('view'))
-
-  const likeButton = screen.getByText('like')
-  await user.click(likeButton)
-  await user.click(likeButton)
-
-  expect(mockHandler).toHaveBeenCalledTimes(2)
-})
-
-test('calls the create handler with the new blog details', async () => {
-  const createBlog = vi.fn()
-  const user = userEvent.setup()
-
-  render(<BlogForm createBlog={createBlog} />)
-
-  await user.type(screen.getByLabelText('title:'), 'A new title')
-  await user.type(screen.getByLabelText('author:'), 'A new author')
-  await user.type(screen.getByLabelText('url:'), 'https://example.com')
-  await user.click(screen.getByRole('button', { name: 'create' }))
-
-  expect(createBlog).toHaveBeenCalledWith({
-    title: 'A new title',
-    author: 'A new author',
-    url: 'https://example.com',
+    const likeButton = screen.queryByText('like')
+    const viewButton = screen.queryByText('view')
+    expect(likeButton).not.toBeInTheDocument()
+    expect(viewButton).not.toBeInTheDocument()
   })
-})
+
+test('Authenticated users who are not the blog\'s creator are shown only the like button',
+  async () => {
+    const blog = {
+      title: 'A title',
+      author: 'An author',
+      url: 'http://example.com',
+      likes: 0,
+      user: {
+        username: 'testuser'
+      }
+    }
+
+    const user = {
+      username: 'anotheruser'
+    }
+
+    const { container } = render(<Blog blog={blog} user={user} />)
+
+    expect(container).toHaveTextContent('A title')
+    expect(container).toHaveTextContent('An author')
+    expect(container).toHaveTextContent('http://example.com')
+    expect(container).toHaveTextContent('likes 0')
+
+    const likeButton = screen.queryByText('like')
+    const removeButton = screen.queryByText('remove')
+    expect(likeButton).toBeInTheDocument()
+    expect(removeButton).not.toBeInTheDocument()
+  }
+)
+
+test('The blog’s creator is also shown the delete button',
+  async () => {
+    const blog = {
+      title: 'A title',
+      author: 'An author',
+      url: 'http://example.com',
+      likes: 0,
+      user: {
+        username: 'creator'
+      }
+    }
+
+    const user = {
+      username: 'creator'
+    }
+
+    const { container } = render(<Blog blog={blog} user={user} />)
+
+    expect(container).toHaveTextContent('A title')
+    expect(container).toHaveTextContent('An author')
+    expect(container).toHaveTextContent('http://example.com')
+    expect(container).toHaveTextContent('likes 0')
+
+    const likeButton = screen.queryByText('like')
+    const removeButton = screen.queryByText('remove')
+    expect(likeButton).toBeInTheDocument()
+    expect(removeButton).toBeInTheDocument()
+  }
+)

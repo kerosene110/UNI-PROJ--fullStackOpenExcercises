@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Routes, Route, Link, useMatch, useNavigate
 } from 'react-router-dom'
@@ -120,7 +120,6 @@ const App = () => {
         <Route path="/blogs/:id" element={
           <Blog blog={blog} user={user}
             handleDelete={handleDelete} handleLike={handleLike}
-            visible={true}
           />
         } />
         <Route path="/create" element={<BlogForm createBlog={createBlog} />} />

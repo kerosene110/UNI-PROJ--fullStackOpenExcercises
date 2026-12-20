@@ -15,7 +15,7 @@ const DeleteButton = ({ blog, handleDelete, user }) => {
   return (<button onClick={() => handleDelete(blog)}>remove</button>)
 }
 
-const Blog = ({ blog, user, handleLike, handleDelete, visible }) => {
+const Blog = ({ blog, user, handleLike, handleDelete }) => {
 
   if (!blog) {
     return null
@@ -36,14 +36,12 @@ const Blog = ({ blog, user, handleLike, handleDelete, visible }) => {
       <div>
         <h3>{blog.title + ' by ' + blog.author + ' '}</h3>
       </div>
-      {visible && (
-        <div>
-          <a href={blog.url}>{blog.url}</a>
-          <LikeLine blog={blog} handleLike={handleLike} user={user}></LikeLine>
-          <p>{blog.user === null ? 'null' : blog.user.name}</p>
-          <DeleteButton blog={blog} handleDelete={handleDelete} user={user}></DeleteButton>
-        </div>
-      )}
+      <div>
+        <a href={blog.url}>{blog.url}</a>
+        <LikeLine blog={blog} handleLike={handleLike} user={user}></LikeLine>
+        <p>{blog.user === null ? 'null' : blog.user.name}</p>
+        <DeleteButton blog={blog} handleDelete={handleDelete} user={user}></DeleteButton>
+      </div>
     </div>
   )
 }
