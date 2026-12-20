@@ -26,7 +26,7 @@ const App = () => {
       </div>
 
       <Routes>
-        <Route path="/" element={<BlogList user={user} setUser={setUser} />} />
+        <Route path="/" element={<BlogList user={user}/>} />
         <Route path="/login" element={<LoginForm setUser={setUser} />} />
       </Routes>
 

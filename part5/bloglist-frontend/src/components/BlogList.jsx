@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 
 import { SuccessNotification, ErrorNotification } from './Notification'
 import Blog from './Blog'
@@ -8,7 +8,7 @@ import Blog from './Blog'
 import blogService from '../services/blogs'
 
 
-const BlogList = () => {
+const BlogList = ({ user }) => {
   const [blogs, setBlogs] = useState([])
   const [errorMessage, setErrorMessage] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
@@ -105,6 +105,7 @@ const BlogList = () => {
         {blogs.sort((a, b) => (b.likes - a.likes)).map(blog => (
           <Blog
             key={blog.id}
+            user={user}
             blog={blog}
             handleLike={handleLike}
             handleDelete={handleDelete}

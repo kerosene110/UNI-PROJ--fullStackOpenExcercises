@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const LikeLine = ({ blog, handleLike }) => {
   return (
@@ -21,7 +22,7 @@ const DeleteButton = ({ blog, handleDelete }) => {
   return (<button onClick={() => handleDelete(blog)}>remove</button>)
 }
 
-const Blog = ({ blog, handleLike, handleDelete }) => {
+const Blog = ({ blog, user, handleLike, handleDelete }) => {
   const [visible, setVisible] = useState(false)
 
   const blogStyle = {
@@ -47,7 +48,11 @@ const Blog = ({ blog, handleLike, handleDelete }) => {
           <p>{blog.url}</p>
           <LikeLine blog={blog} handleLike={handleLike}></LikeLine>
           <p>{blog.user === null ? 'null' : blog.user.name}</p>
-          <DeleteButton blog={blog} handleDelete={handleDelete}></DeleteButton>
+          {(blog.user === null ||
+            user === null ||
+            blog.user.username !== user.username ) ? null : (
+              <DeleteButton blog={blog} handleDelete={handleDelete}></DeleteButton>
+            )}
         </div>
       )}
     </div>
