@@ -9,6 +9,8 @@ import LoginForm from './components/LoginForm'
 import blogService from './services/blogs'
 import BlogForm from './components/BlogForm'
 
+import { Container } from '@mui/material'
+
 const App = () => {
   const [user, setUser] = useState(null)
   const [blogs, setBlogs] = useState([])
@@ -102,7 +104,7 @@ const App = () => {
   const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
 
   return (
-    <div>
+    <Container>
 
       <div>
         <Link style={padding} to="/">blogs</Link>
@@ -126,7 +128,7 @@ const App = () => {
       </Routes>
 
       {/* <Footer /> */}
-    </div>
+    </Container>
   )
 }
 

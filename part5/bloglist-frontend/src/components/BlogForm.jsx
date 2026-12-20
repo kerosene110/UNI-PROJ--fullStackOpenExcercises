@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { TextField, Button } from '@mui/material'
 
 const BlogForm = ({ createBlog }) => {
   const navigate = useNavigate()
@@ -22,10 +23,10 @@ const BlogForm = ({ createBlog }) => {
     <div>
       <h2>Create new</h2>
       <form onSubmit={handleSubmit}>
-        <div><label>title:<input name="title" /></label></div>
-        <div><label>author:<input name="author" /></label></div>
-        <div><label>url:<input name="url" /></label></div>
-        <button type="submit">create</button>
+        <div><TextField label="title" name="title" variant='outlined' multiline /></div>
+        <div><TextField label="author" name="author" variant='outlined' multiline /></div>
+        <div><TextField label="url" name="url" variant='outlined' multiline /></div>
+        <Button type="submit" variant="contained" style={{ marginTop: 10 }}>create</Button>
       </form>
     </div>
   )

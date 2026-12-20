@@ -5,6 +5,8 @@ import { ErrorNotification } from './Notification'
 import blogService from '../services/blogs'
 import loginService from '../services/login'
 
+import { TextField, Button } from '@mui/material'
+
 const LoginForm = ({ setUser }) => {
   const [errorMessage, setErrorMessage] = useState(null)
   const [username, setUsername] = useState('test_case_user')
@@ -35,26 +37,26 @@ const LoginForm = ({ setUser }) => {
   const loginForm = () => (
     <form onSubmit={handleLogin}>
       <div>
-        <label>
-          username
-          <input
-            type="text"
-            value={username}
-            onChange={({ target }) => setUsername(target.value)}
-          />
-        </label>
+        <TextField label="username"
+          type="text"
+          value={username}
+          onChange={({ target }) => setUsername(target.value)}
+          variant="standard"
+        />
       </div>
+
       <div>
-        <label>
-          password
-          <input
-            type="password"
-            value={password}
-            onChange={({ target }) => setPassword(target.value)}
-          />
-        </label>
+        <TextField label="password"
+          type="password"
+          value={password}
+          onChange={({ target }) => setPassword(target.value)}
+          variant="standard"
+        />
       </div>
-      <button type="submit">login</button>
+
+      <div>
+        <Button type="submit" variant="contained" style={{ marginTop: 10 }}>login</Button>
+      </div>
     </form>
   )
 
