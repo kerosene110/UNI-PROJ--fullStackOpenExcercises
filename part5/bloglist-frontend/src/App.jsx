@@ -9,7 +9,7 @@ import LoginForm from './components/LoginForm'
 import blogService from './services/blogs'
 import BlogForm from './components/BlogForm'
 
-import { Container } from '@mui/material'
+import { Container, Typography, AppBar, Toolbar, Button } from '@mui/material'
 
 const App = () => {
   const [user, setUser] = useState(null)
@@ -97,20 +97,27 @@ const App = () => {
     }
   }
 
-  const padding = {
-    padding: 5
-  }
+  const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }
+
   const match = useMatch('/blogs/:id')
   const blog = match ? blogs.find(blog => blog.id === match.params.id) : null
 
   return (
     <Container>
 
-      <div>
-        <Link style={padding} to="/">blogs</Link>
-        {user && <Link style={padding} to="/create">new blog</Link>}
-        {user ? <button onClick={handleLogout}>logout</button> : <Link stype={padding} to="/login">login</Link>}
-      </div>
+      <AppBar position="static">
+        <Toolbar>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            Blog App
+          </Typography>
+          <Button color="inherit" component={Link} to="/" sx={style}>blogs</Button>
+          {user && <Button color="inherit" component={Link} to="/create" sx={style}>new blog</Button>}
+          {user ?
+            <Button color="inherit" onClick={handleLogout} sx={style}>logout</Button>
+            : <Button color="inherit" component={Link} to="/login" sx={style}>login</Button>
+          }
+        </Toolbar>
+      </AppBar>
 
       <Routes>
         <Route path="/" element={
