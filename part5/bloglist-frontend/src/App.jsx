@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
-  Routes, Route, Link, useMatch
+  Routes, Route, Link, useMatch, useNavigate
 } from 'react-router-dom'
 
 import BlogList from './components/BlogList'
 import Blog from './components/Blog'
 import LoginForm from './components/LoginForm'
 import blogService from './services/blogs'
+import BlogForm from './components/BlogForm'
 
 const App = () => {
   const [user, setUser] = useState(null)
@@ -14,7 +15,8 @@ const App = () => {
   const [errorMessage, setErrorMessage] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
 
-  // const blogFormRef = useRef()
+  const navigate = useNavigate()
+
   useEffect(() => {
     blogService.getAll().then(initialBlogs =>
       setBlogs(initialBlogs)
@@ -53,6 +55,7 @@ const App = () => {
         setBlogs(currentBlogs =>
           currentBlogs.filter(currentBlog => currentBlog.id !== blog.id)
         )
+        navigate('/')
       }
     } catch (error) {
       console.error(error)
@@ -66,8 +69,31 @@ const App = () => {
   const handleLogout = () => {
     window.localStorage.removeItem('loggedUser')
     setUser(null)
+    navigate('/')
   }
 
+  const createBlog = async blogObject => {
+    try {
+      const newBlog = await blogService.create(blogObject)
+      const blogWithUser = {
+        ...newBlog,
+        user: { username: user.username, name: user.name }
+      }
+      setBlogs(blogs.concat(blogWithUser))
+      setSuccessMessage(`a new blog ${newBlog.title} by ${newBlog.author} added`)
+      setTimeout(() => {
+        setSuccessMessage(null)
+      }, 5000)
+      return true
+    } catch (error) {
+      console.error(error)
+      setErrorMessage('failed to create blog')
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 5000)
+      return false
+    }
+  }
 
   const padding = {
     padding: 5
@@ -80,6 +106,7 @@ const App = () => {
 
       <div>
         <Link style={padding} to="/">blogs</Link>
+        {user && <Link style={padding} to="/create">new blog</Link>}
         {user ? <button onClick={handleLogout}>logout</button> : <Link stype={padding} to="/login">login</Link>}
       </div>
 
@@ -95,8 +122,8 @@ const App = () => {
             handleDelete={handleDelete} handleLike={handleLike}
             visible={true}
           />
-        }>
-        </Route>
+        } />
+        <Route path="/create" element={<BlogForm createBlog={createBlog} />} />
       </Routes>
 
       {/* <Footer /> */}

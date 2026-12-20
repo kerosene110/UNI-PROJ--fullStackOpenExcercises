@@ -1,4 +1,8 @@
+import { useNavigate } from 'react-router-dom'
+
 const BlogForm = ({ createBlog }) => {
+  const navigate = useNavigate()
+
   const handleSubmit = async (event) => {
     event.preventDefault()
     const blog = {
@@ -10,16 +14,20 @@ const BlogForm = ({ createBlog }) => {
     const created = await createBlog(blog)
     if (created) {
       event.target.reset()
+      navigate('/')
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div><label>title:<input name="title" /></label></div>
-      <div><label>author:<input name="author" /></label></div>
-      <div><label>url:<input name="url" /></label></div>
-      <button type="submit">create</button>
-    </form>
+    <div>
+      <h2>Create new</h2>
+      <form onSubmit={handleSubmit}>
+        <div><label>title:<input name="title" /></label></div>
+        <div><label>author:<input name="author" /></label></div>
+        <div><label>url:<input name="url" /></label></div>
+        <button type="submit">create</button>
+      </form>
+    </div>
   )
 }
 

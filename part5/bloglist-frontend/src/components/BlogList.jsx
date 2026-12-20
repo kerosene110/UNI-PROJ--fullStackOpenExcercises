@@ -5,31 +5,6 @@ import { Link } from 'react-router-dom'
 
 
 const BlogList = ({ blogs, successMessage, errorMessage }) => {
-  // const createBlog = async blogObject => {
-  //   blogFormRef.current.toggleVisibility()
-
-  //   try {
-  //     const newBlog = await blogService.create(blogObject)
-  //     const blogWithUser = {
-  //       ...newBlog,
-  //       user: { username: user.username, name: user.name }
-  //     }
-  //     setBlogs(blogs.concat(blogWithUser))
-  //     setSuccessMessage(`a new blog ${newBlog.title} by ${newBlog.author} added`)
-  //     setTimeout(() => {
-  //       setSuccessMessage(null)
-  //     }, 5000)
-  //     return true
-  //   } catch (error) {
-  //     console.error(error)
-  //     setErrorMessage('failed to create blog')
-  //     setTimeout(() => {
-  //       setErrorMessage(null)
-  //     }, 5000)
-  //     return false
-  //   }
-  // }
-
   return (
     <div>
       <h2>blogs</h2>
